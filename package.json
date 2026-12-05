@@ -1,0 +1,24 @@
+{
+  "name": "leadpulse-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI-powered International Hot Lead Radar, Website Auditor & Agency Follow-Up CRM",
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c cyan,magenta \"node --watch server/index.js\" \"npm --prefix client run dev\"",
+    "server": "node server/index.js",
+    "build": "npm --prefix client run build",
+    "render-build": "npm install && npm --prefix client install && npm run build",
+    "start": "node server/index.js",
+    "test": "node --test server/tests/*.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "nodemailer": "^6.10.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
